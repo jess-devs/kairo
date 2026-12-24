@@ -38,6 +38,7 @@ Read the relevant documents before changing the repository.
 - Protect `main` for stable releases. All changes to it must go through pull requests. Never push directly to it.
 - Use `develop` for integration and testing. People with write access can push to it directly, and other contributors open a pull request against it. Promote stable changes through a pull request from `develop` to `main`.
 - Create work branches from `develop` when a change needs one. Name them `<type>/<subject>`, for example `feature/microphone-gain`, `fix/input-clipping` or `docs/audio-glossary`. The two long-lived branches are exempt.
+- Write pull request titles as a short sentence that says what the change achieves, for example `Add microphone gain control`. Start with a capital letter and an imperative verb, stay under 60 characters, and leave out commit prefixes such as `docs:`, branch names and a final period. Commits keep the Conventional Commits format. Title a promotion to `main` that publishes a version `Release <version>`.
 
 ### Repository configuration
 
