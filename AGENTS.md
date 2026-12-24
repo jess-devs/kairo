@@ -46,12 +46,12 @@ The maintainer configures GitHub in the browser. Do not change its settings from
 
 Two rulesets are active, with no bypass exceptions.
 
-- `main` blocks deletion and force pushes. It requires a pull request with 0 required approvals and allows merge, squash and rebase. Human review remains mandatory under the contribution rules.
+- `main` blocks deletion and force pushes. It requires a pull request with 0 required approvals and allows merge, squash and rebase. The branch must be up to date and the four checks below must pass. Human review remains mandatory under the contribution rules.
 - `develop` blocks deletion and force pushes.
 
 GitHub also requires sign-off on commits made in the browser, and has secret scanning and push protection turned on.
 
-The [checks workflow](.github/workflows/checks.yml) runs on pushes to `develop` and on pull requests. Its Rust steps are skipped until the repository contains `Cargo.toml`. After its first run on GitHub, the `main` ruleset must also require the branch to be up to date before merging and these four checks to pass:
+The [checks workflow](.github/workflows/checks.yml) runs on pushes to `develop` and on pull requests. Its Rust steps are skipped until the repository contains `Cargo.toml`. It contains these checks:
 
 - Formatting and lints, with rustfmt and Clippy.
 - Tests.
